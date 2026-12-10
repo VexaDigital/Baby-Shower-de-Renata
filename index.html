@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Shower de Renata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fffaf8;
+      --pink-soft: #fce8ee;
+      --pink-main: #e88ca5;
+      --pink-deep: #c96883;
+      --gold-soft: #c59b6d;
+      --brown-text: #5a423a;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--brown-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Fondo decorativo tipo acuarela */
+    .watercolor-bg {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(248, 200, 214, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 90% 15%, rgba(252, 224, 232, 0.6) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(248, 200, 214, 0.35) 0%, transparent 50%),
+        var(--bg-cream);
+    }
+
+    /* Pantalla de bienvenida */
+    #welcome-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #fff5f8 0%, #fce3eb 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .bear-badge {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--pink-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      box-shadow: 0 10px 25px rgba(201, 104, 131, 0.2);
+      margin-bottom: 1.2rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.5rem, 9vw, 5.5rem);
+      color: var(--pink-deep);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .subtitle-ribbon {
+      display: inline-block;
+      background: linear-gradient(90deg, #f3a6bc, #e88ca5, #f3a6bc);
+      color: var(--white);
+      padding: 0.45rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(232, 140, 165, 0.35);
+    }
+
+    .btn-primary {
+      margin-top: 1.2rem;
+      background: var(--pink-deep);
+      color: var(--white);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 8px 20px rgba(201, 104, 131, 0.3);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: #b55470;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Hero */
+    header.hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+      position: relative;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 140, 165, 0.35);
+      border-radius: 28px;
+      padding: 3rem 2rem;
+      max-width: 640px;
+      width: 100%;
+      box-shadow: 0 18px 45px rgba(90, 66, 58, 0.08);
+    }
+
+    .hero-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--brown-text);
+      max-width: 480px;
+      margin: 1rem auto 1.8rem;
+    }
+
+    .date-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      border-top: 1px solid var(--gold-soft);
+      border-bottom: 1px solid var(--gold-soft);
+      padding: 1rem 0;
+      margin: 1.5rem auto;
+      max-width: 440px;
+    }
+
+    .date-side {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--brown-text);
+      flex: 1;
+    }
+
+    .date-center {
+      text-align: center;
+      padding: 0 1rem;
+      border-left: 1px solid rgba(197, 155, 109, 0.45);
+      border-right: 1px solid rgba(197, 155, 109, 0.45);
+    }
+
+    .date-day {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1;
+    }
+
+    .date-month {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--pink-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold-soft);
+      margin: 0.75rem auto 2rem;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .time-box {
+      background: var(--white);
+      border: 1px solid rgba(232, 140, 165, 0.3);
+      border-radius: 18px;
+      padding: 1.2rem 0.5rem;
+      box-shadow: 0 8px 20px rgba(232, 140, 165, 0.1);
+    }
+
+    .time-box span {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      line-height: 1.1;
+    }
+
+    .time-box small {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    /* Tarjetas */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 2.2rem 1.5rem;
+      border: 1px solid rgba(232, 140, 165, 0.25);
+      box-shadow: 0 12px 30px rgba(90, 66, 58, 0.06);
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--gold-soft);
+      margin-bottom: 0.6rem;
+    }
+
+    .parents-names {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--brown-text);
+      line-height: 1.5;
+    }
+
+    /* Itinerario */
+    .timeline {
+      max-width: 540px;
+      margin: 0 auto;
+      text-align: left;
+      position: relative;
+      padding-left: 2rem;
+      border-left: 2px dashed var(--pink-main);
+    }
+
+    .timeline-item {
+      margin-bottom: 1.8rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "🧸";
+      position: absolute;
+      left: -2.85rem;
+      top: -0.1rem;
+      background: var(--bg-cream);
+      padding: 2px;
+      font-size: 1.2rem;
+    }
+
+    .timeline-time {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+      letter-spacing: 1px;
+    }
+
+    .timeline-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0.15rem 0;
+    }
+
+    .gift-note {
+      background: var(--pink-soft);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Formulario RSVP */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      text-align: left;
+      margin-top: 1.2rem;
+    }
+
+    .rsvp-form label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brown-text);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .rsvp-form input,
+    .rsvp-form select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(232, 140, 165, 0.5);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      color: var(--brown-text);
+      background: var(--bg-cream);
+      outline: none;
+    }
+
+    .rsvp-form input:focus,
+    .rsvp-form select:focus {
+      border-color: var(--pink-deep);
+      background: var(--white);
+    }
+
+    /* Botón flotante de música */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--pink-deep);
+      color: var(--white);
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(201, 104, 131, 0.4);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Footer Evento + Publicidad VexaDigital */
+    footer.event-footer {
+      padding: 3rem 1rem 2.5rem;
+      text-align: center;
+      background: var(--pink-soft);
+      margin-top: 2rem;
+    }
+
+    .vexa-promo {
+      background: #141418;
+      color: #f4f4f6;
+      padding: 2.2rem 1.25rem 2.8rem;
+      text-align: center;
+      border-top: 2px solid rgba(197, 155, 109, 0.4);
+    }
+
+    .vexa-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #d4af37;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 0.25rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 0.7rem;
+      font-weight: 600;
+    }
+
+    .vexa-brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+
+    .vexa-brand span {
+      color: #e88ca5;
+    }
+
+    .vexa-desc {
+      font-size: 0.85rem;
+      color: #b5b5c0;
+      max-width: 440px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .vexa-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn-vexa-wa {
+      background: #25d366;
+      color: #0b1f12;
+      text-decoration: none;
+      padding: 0.65rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-vexa-wa:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-vexa-web {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      text-decoration: none;
+      padding: 0.65rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-vexa-web:hover {
+      border-color: #ffffff;
+    }
+
+    @media (max-width: 480px) {
+      .date-banner { gap: 0.6rem; }
+      .date-side { font-size: 0.78rem; }
+      .countdown-grid { gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body class="watercolor-bg">
+
+  <!-- Pantalla inicial interactiva -->
+  <div id="welcome-overlay">
+    <div class="bear-badge">🧸</div>
+    <span class="subtitle-ribbon">Baby Shower</span>
+    <h1 class="script-title">Renata</h1>
+    <p style="max-width: 340px; margin-top: 0.5rem; font-size: 0.95rem;">
+      Tenemos una dulce noticia que celebrar contigo.
+    </p>
+    <button class="btn-primary" onclick="openInvitation()">
+      Abrir Invitación ✨
+    </button>
+  </div>
+
+  <!-- Portada / Hero -->
+  <header class="hero">
+    <div class="hero-card">
+      <div style="font-size: 2.8rem; margin-bottom: 0.5rem;">🧸🎀</div>
+      <span class="subtitle-ribbon">Baby Shower</span>
+      <h1 class="script-title">Renata</h1>
+      <p class="hero-quote">
+        "Te invitamos a celebrar con nosotros la llegada de nuestra pequeña hija junto a nuestros seres queridos."
+      </p>
+
+      <div class="date-banner">
+        <div class="date-side">Domingo</div>
+        <div class="date-center">
+          <div class="date-day">13</div>
+          <div class="date-month">Diciembre</div>
+        </div>
+        <div class="date-side">2:00 PM</div>
+      </div>
+
+      <a href="#rsvp" class="btn-primary">Confirmar Asistencia 💌</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Cuenta Regresiva -->
+    <section id="countdown">
+      <h2 class="section-title">Falta muy poco</h2>
+      <p>Para celebrar la dulce espera de Renata</p>
+      <div class="section-divider"></div>
+
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span id="days">00</span>
+          <small>Días</small>
+        </div>
+        <div class="time-box">
+          <span id="hours">00</span>
+          <small>Horas</small>
+        </div>
+        <div class="time-box">
+          <span id="minutes">00</span>
+          <small>Minutos</small>
+        </div>
+        <div class="time-box">
+          <span id="seconds">00</span>
+          <small>Segundos</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Papás y Ubicación -->
+    <section id="details">
+      <div class="info-grid">
+        <div class="card">
+          <div class="card-icon">🍼</div>
+          <h3>Sus Papás</h3>
+          <p class="parents-names">
+            Gerardo Ibarra<br />
+            <span style="color: var(--pink-deep);">&amp;</span><br />
+            Alondra Venegas
+          </p>
+          <p style="font-size: 0.88rem; margin-top: 0.8rem; color: #7a625a;">
+            Con inmensa alegría esperan tu compañía en este día tan especial.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📍</div>
+          <h3>Ubicación</h3>
+          <p style="font-weight: 600; font-size: 1.05rem;">
+            Calle Guamuchil 133
+          </p>
+          <p style="margin-bottom: 1.2rem;">
+            Colonia El Tizate
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Calle+Guamuchil+133+Colonia+El+Tizate"
+            target="_blank"
+            rel="noopener"
+            class="btn-primary"
+            style="margin-top: 0; font-size: 0.85rem; padding: 0.7rem 1.5rem;"
+          >
+            Ver en Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Itinerario del Evento -->
+    <section id="itinerary">
+      <h2 class="section-title">Momentos Especiales</h2>
+      <p>Lo que hemos preparado para compartir</p>
+      <div class="section-divider"></div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">2:00 PM</div>
+          <div class="timeline-title">Bienvenida y Recepción</div>
+          <p style="font-size: 0.9rem;">Recibimiento de invitados, fotos del recuerdo y mesa de bocadillos.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">3:00 PM</div>
+          <div class="timeline-title">Comida y Convivencia</div>
+          <p style="font-size: 0.9rem;">Disfrutemos juntos de una tarde llena de cariño y buenos deseos.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">4:30 PM</div>
+          <div class="timeline-title">Juegos y Dinámicas</div>
+          <p style="font-size: 0.9rem;">Divertidos juegos tradicionales de Baby Shower y premios sorpresa.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">5:30 PM</div>
+          <div class="timeline-title">Pastel y Apertura de Regalos</div>
+          <p style="font-size: 0.9rem;">Brindis dulce por la pronta llegada de Renata.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle / Regalos -->
+    <section id="gifts">
+      <div class="gift-note">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎁</div>
+        <h3 style="font-family: 'Playfair Display', serif; color: var(--pink-deep); font-size: 1.5rem; margin-bottom: 0.5rem;">
+          Detalle para Renata
+        </h3>
+        <p style="font-size: 0.95rem;">
+          Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nuestra bebé, cualquier obsequio o paquete de pañales será recibido con mucho amor.
+        </p>
+      </div>
+    </section>
+
+    <!-- Confirmación RSVP -->
+    <section id="rsvp">
+      <h2 class="section-title">Confirma tu Asistencia</h2>
+      <p>Nos encantaría contar contigo para celebrar juntos</p>
+      <div class="section-divider"></div>
+
+      <div class="card" style="max-width: 520px; margin: 0 auto;">
+        <p style="font-size: 0.95rem;">
+          Completa tus datos para enviarnos tu confirmación por WhatsApp al
+          <strong style="color: var(--pink-deep);">311 257 32 42</strong>:
+        </p>
+
+        <form class="rsvp-form" onsubmit="sendRSVP(event)">
+          <div>
+            <label for="guest-name">Tu nombre o familia</label>
+            <input type="text" id="guest-name" placeholder="Ej. Familia García" required />
+          </div>
+          <div>
+            <label for="guest-count">Personas que asisten</label>
+            <select id="guest-count">
+              <option value="1 persona">1 persona</option>
+              <option value="2 personas" selected>2 personas</option>
+              <option value="3 personas">3 personas</option>
+              <option value="4 personas">4 personas</option>
+              <option value="5 o más personas">5 o más personas</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;">
+            Enviar Confirmación por WhatsApp 💬
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="event-footer">
+    <h2 class="script-title" style="font-size: 3.5rem;">¡Te esperamos!</h2>
+    <p style="font-size: 0.9rem; margin-top: 0.3rem;">
+      Con cariño, Gerardo &amp; Alondra
+    </p>
+  </footer>
+
+  <!-- Publicidad / Marca VexaDigital -->
+  <div class="vexa-promo">
+    <span class="vexa-badge">Invitación Digital Interactiva</span>
+    <div class="vexa-brand">Vexa<span>Digital</span></div>
+    <p class="vexa-desc">
+      ¿Te gustó esta invitación? Creamos invitaciones web personalizadas para Baby Shower, XV Años, Bodas y menús digitales para restaurantes.
+    </p>
+    <div class="vexa-actions">
+      <!-- CAMBIA 5213300000000 POR TU NÚMERO DE WHATSAPP DE VEXADIGITAL -->
+      <a
+        href="https://wa.me/5213300000000?text=%C2%A1Hola%20VexaDigital!%20Vi%20la%20invitaci%C3%B3n%20del%20Baby%20Shower%20de%20Renata%20y%20me%20interesa%20cotizar%20una."
+        target="_blank"
+        rel="noopener"
+        class="btn-vexa-wa"
+      >
+        💬 Cotizar mi invitación
+      </a>
+      <a
+        href="https://github.com/VexaDigital"
+        target="_blank"
+        rel="noopener"
+        class="btn-vexa-web"
+      >
+        Ver más diseños
+      </a>
+    </div>
+  </div>
+
+  <!-- Audio opcional -->
+  <audio id="bg-music" loop>
+    <source src="musica.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="music-btn" id="music-toggle" title="Música" onclick="toggleMusic()">🎵</button>
+
+  <script>
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    let isPlaying = false;
+
+    function openInvitation() {
+      document.getElementById('welcome-overlay').classList.add('hidden');
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = '🔊';
+      }).catch(() => {});
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+        musicBtn.textContent = '🔇';
+      } else {
+        music.play().then(() => {
+          isPlaying = true;
+          musicBtn.textContent = '🔊';
+        }).catch(() => {});
+      }
+    }
+
+    function sendRSVP(e) {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const count = document.getElementById('guest-count').value;
+      const msg = `¡Hola! Soy *${name}* y confirmo con mucho gusto nuestra asistencia (*${count}*) al Baby Shower de *Renata* el domingo 13 de diciembre. 🧸🎀`;
+      const url = `https://wa.me/523112573242?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    // Cuenta regresiva: Domingo 13 de diciembre de 2026 a las 14:00 hrs
+    const eventDate = new Date('2026-12-13T14:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
